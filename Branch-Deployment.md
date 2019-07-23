@@ -13,3 +13,22 @@ branchごとに衝突しないリモート確認環境を用意して、開発�
 - [GitHubへのpush時に、featureブランチ環境を自動作成する \- LCL Engineers' Blog](https://techblog.lclco.com/entry/2017/03/26/170150)
 - [GKEによる無限ステージング基盤の構築 — ALL\-IN Tech Blog](http://blog.all-in.xyz/2018/08/24/k8s-unlimited-staging/)
 - [Kubernetes導入で実現したい世界とその先にあるMicroservices \- Quipper Product Team Blog](https://quipper.hatenablog.com/entry/future-with-kubernetes)
+
+## いかにブランチごとにリソースを分けるか？
+
+### namespace?
+
+と思いきや、以下の一文。
+
+https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+
+>It is not necessary to use multiple namespaces just to separate slightly different resources, such as different versions of the same software: use labels to distinguish resources within the same namespace.
+
+今回のようなケースだとlabel使えと。
+
+先人たちは結構namespace使ってるみたいだけど、本来のnamespaceの目的はアクセスコントロールのためにあるよう。
+
+### label
+
+というわけで。 https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/
+
