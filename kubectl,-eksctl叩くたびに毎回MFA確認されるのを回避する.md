@@ -12,20 +12,19 @@
   - ~/.aws/credentials
     ```
     [default]
-    aws_access_key_id = AKIAUP5LF7M7QWFT6Y3H
-    aws_secret_access_key = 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
+    aws_access_key_id = aaaaaaaaaaaaaaaaaaaa
+    aws_secret_access_key = bbbbbbbbbbbbbbbbbbbbbbbbbbbb
     ```
   - ~/.aws/config
     ```
-    [profile somali-dev]
-role_arn = arn:aws:iam::747234762602:role/assume/somali-dev-administrator
-source_profile = default
-region = ap-northeast-1
-mfa_serial = arn:aws:iam::309059779391:mfa/hrb-tamura-yukichi
-
-
-direnv使う
-
-`.envrc`
-
-```
+    [profile someprof]
+    role_arn = arn:aws:iam::1111111111:role/xxxxx
+    source_profile = default
+    region = ap-northeast-1
+    mfa_serial = arn:aws:iam::0000000000:mfa/yyyyy
+- direnv使う
+  - .envrc
+    ```
+    eval $(assume-role someprof)
+    export KUBECONFIG="$HOME/.kube/config-someprof"
+    ```
